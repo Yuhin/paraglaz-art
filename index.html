@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CREATIVE HUB PARAGLAZ — Юхин Дмитрий · Режиссёр монтажа</title>
+  <meta name="description" content="Юхин Дмитрий — режиссёр монтажа и моушн-дизайнер. ТВ, кино, реклама, документалистика. Москва.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&family=Neucha&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261111j">
+  <noscript><style>.loader,.gate{display:none!important}body{overflow:auto!important}</style></noscript>
+</head>
+<body class="is-locked">
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ============ LOADER ============ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__stage">
+      <svg id="loaderSvg" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g id="loaderG"></g></svg>
+      <div class="loader__pct"><span id="loaderPct">0</span>%</div>
+    </div>
+  </div>
+
+  <!-- ============ GATE ============ -->
+  <div class="gate" id="gate">
+    <div class="gate__lang" id="gateLang"></div>
+    <div class="gate__inner">
+      <div class="gate__brand">
+        <span class="gate__word" data-i18n="gate.word">CREATIVE HUB</span>
+        <span class="gate__tag" data-i18n="gate.tag">film · motion · production</span>
+      </div>
+      <div class="gate__options" id="gateOptions">
+        <button class="gate__btn gate__btn--solid" data-action="register" data-i18n="gate.register">Register</button>
+        <button class="gate__btn gate__btn--ghost" data-action="guest" data-i18n="gate.guest">Guest access</button>
+        <p class="gate__note" data-i18n="gate.note">Registration can be skipped — guests get full access to the site.</p>
+      </div>
+      <form class="gate__form" id="gateForm" novalidate>
+        <input type="text" name="name" data-i18n-ph="gate.name" placeholder="Name" autocomplete="name">
+        <input type="email" name="email" data-i18n-ph="gate.email" placeholder="Email" autocomplete="email">
+        <input type="password" name="password" data-i18n-ph="gate.password" placeholder="Password" autocomplete="new-password">
+        <p class="gate__error" id="gateError"></p>
+        <button type="submit" class="gate__btn gate__btn--solid" data-i18n="gate.submit">Create account</button>
+        <button type="button" class="gate__back" data-action="back" data-i18n="gate.back">← back</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__left">
+      <a class="nav__mono" href="#top" data-scroll title="Yuhin Dmitriy">YD</a>
+      <nav class="nav__tabs" id="navTabs">
+        <a href="#top" data-scroll data-i18n="nav.home">Главная</a>
+        <a href="#about" data-scroll data-i18n="nav.about">Об авторе</a>
+        <a href="#media" data-scroll data-i18n="nav.media">Медиа продакшн</a>
+        <a href="#exp" data-scroll data-i18n="nav.exp">Обучение</a>
+        <a href="#shop" data-scroll data-i18n="nav.shop">Магазин</a>
+        <a href="#academy" data-scroll data-i18n="nav.academy">Академия</a>
+        <a href="#free" data-scroll data-i18n="nav.free">Free</a>
+        <a href="#radio" data-scroll data-i18n="nav.radio">Радио</a>
+        <a href="#gallery" data-scroll data-i18n="nav.gallery">Галерея</a>
+        <a href="#blog" data-scroll data-i18n="nav.blog">Блог</a>
+        <a href="#contact" data-scroll data-i18n="nav.contact">Контакты</a>
+      </nav>
+    </div>
+    <div class="nav__right">
+      <button class="nav__icon-btn" id="navSearch" aria-label="Поиск по сайту">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
+      <div class="lang" id="langSwitcher"></div>
+      <button class="nav__icon-btn nav__burger" id="navBurger" aria-label="Меню">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ МЕНЮ (полный список разделов) ============ -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu__inner">
+      <nav class="menu__list">
+        <a href="#top" data-scroll data-i18n="nav.home">Главная</a>
+        <a href="#about" data-scroll data-i18n="nav.about">Об авторе</a>
+        <a href="#media" data-scroll data-i18n="nav.media">Медиа продакшн</a>
+        <a href="#free" data-scroll data-i18n="nav.free">Free</a>
+        <a href="#academy" data-scroll data-i18n="nav.academy">Академия</a>
+        <a href="#gallery" data-scroll data-i18n="nav.gallery">Галерея</a>
+        <a href="#blog" data-scroll data-i18n="nav.blog">Блог</a>
+        <a href="#forum" data-scroll data-i18n="nav.forum">Форум приватный</a>
+        <a href="#shop" data-scroll data-i18n="nav.shop">Магазин</a>
+        <a href="#friends" data-scroll data-i18n="nav.friends">Наши друзья</a>
+        <a href="#contact" data-scroll data-i18n="nav.contact">Контакты</a>
+        <a href="#faq" data-scroll data-i18n="nav.faq">FAQ</a>
+      </nav>
+      <div class="menu__foot">
+        <a href="https://www.behance.net/yuhin" target="_blank" rel="noopener">Behance</a>
+        <a href="http://vimeo.com/Yuhind" target="_blank" rel="noopener">Vimeo</a>
+        <a href="http://youtube.com/@Yuhind" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ПОИСК ============ -->
+  <div class="search" id="search" aria-hidden="true">
+    <div class="search__inner">
+      <div class="search__bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="text" id="searchInput" data-i18n-ph="search.ph" placeholder="Поиск по сайту…" autocomplete="off">
+        <button class="search__close" id="searchClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="search__results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ ГЛАВНАЯ ============ -->
+    <section class="hero">
+      <div class="hero__media">
+        <img src="assets/hero.jpg" alt="Юхин Дмитрий — портрет с 3D-очками" data-parallax-hero>
+      </div>
+      <div class="hero__scrim"></div>
+      <div class="hero__content">
+        <div class="hero__meta">
+          <span data-i18n="hero.meta1">Юхин Дмитрий</span><i>·</i><span data-i18n="hero.meta2">Режиссёр монтажа · Москва</span>
+        </div>
+        <h1 class="hero__title" data-i18n="hero.title">YUKHIN DMITRIY<br>PORTFOLIO</h1>
+        <p class="hero__text" data-i18n="hero.text">Режиссёр монтажа и моушн-дизайнер. Кино, реклама, документалистика — от первого дубля до финального мастеринга.</p>
+        <div class="hero__actions">
+          <a class="hero__cta" href="#media" data-scroll data-i18n="hero.cta">Смотреть работы</a>
+        </div>
+      </div>
+      <div class="hero__scroll" data-i18n="hero.scroll">scroll down</div>
+    </section>
+
+    <!-- ============ ОБ АВТОРЕ ============ -->
+    <section class="section about" id="about">
+      <div class="section-head" data-reveal>
+        <span class="section-index">01</span>
+        <h2 class="section-title" data-i18n="about.title">Об авторе</h2>
+      </div>
+      <h3 class="about__subtitle" data-i18n="about.manifest" data-reveal>Манифест</h3>
+      <p class="about__text" id="manifestText" data-i18n="about.text" data-reveal>Я верю, что хороший ролик — это не картинка, а живой организм. Он дышит ритмом, отвечает на эмоцию и уважает внимание зрителя. Поэтому я не собираю шаблоны — я режу характер: точный монтаж, честный звук и движение, которое работает на смысл, а не на показуху.</p>
+
+      <!-- Опыт / навыки / обучение (компактно) -->
+    </section>
+
+    <!-- ============ МЕДИА ПРОДАКШН ============ -->
+    <section class="section media" id="media">
+      <div class="section-head" data-reveal>
+        <span class="section-index">02</span>
+        <h2 class="section-title" data-i18n="media.title">Медиа продакшн</h2>
+      </div>
+      <p class="section-sub" data-i18n="media.sub" data-reveal>Кейсы по направлениям</p>
+
+      <div class="groups" id="groups">
+
+        <!-- 02 · КИНО -->
+        <div class="group group--tv" data-group="tv" data-reveal>
+          <div class="group__hero">
+            <img class="group__hero-img" src="assets/groups/tv.jpg" alt="ТВ проекты" loading="lazy" onerror="this.style.display='none'">
+            <div class="group__hero-scrim"></div>
+            <div class="group__head">
+              <span class="group__num">01</span>
+              <div class="group__titles">
+                <h3 class="group__title" data-i18n="group.tv.title">ТВ проекты</h3>
+                <span class="group__count" data-i18n="group.tv.count">4 работы</span>
+              </div>
+            </div>
+          </div>
+          <div class="cards">
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p2_4.jpg" alt="Голос" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.voice.title">Голос</h3>
+              <div class="card__meta"><span data-i18n="card.voice.tag">ТВ-проект</span><span>107  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p2_6.jpg" alt="АнтиФейк" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.antifake.title">АнтиФейк</h3>
+              <div class="card__meta"><span data-i18n="card.antifake.tag">ТВ-проект</span><span>13  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p2_5.jpg" alt="REDSTARMUSIC" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.redstar.title">REDSTARMUSIC «Красная Звезда»</h3>
+              <div class="card__meta"><span data-i18n="card.redstar.tag">ТВ-проект</span><span>37  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p2_7.png" alt="Идеальный Ремонт" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.remont.title">Идеальный Ремонт — Первый Канал</h3>
+              <div class="card__meta"><span data-i18n="card.remont.tag">ТВ-проект</span><span>123  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p3_6.jpg" alt="Фабрика Звезд" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.fabrika.title">Фабрика Звезд. 5 сезон</h3>
+              <div class="card__meta"><span data-i18n="card.fabrika.tag">ТВ-проект</span><span>64  <span data-i18n="views">views</span></span></div>
+            </article>
+          </div>
+        </div>
+        <!-- 01 · ТВ ПРОЕКТЫ -->
+        <div class="group group--film" data-group="film" data-reveal>
+          <div class="group__hero">
+            <img class="group__hero-img" src="assets/groups/film.jpg" alt="Кино" loading="lazy" onerror="this.style.display='none'">
+            <div class="group__hero-scrim"></div>
+            <div class="group__head">
+              <span class="group__num">02</span>
+              <div class="group__titles">
+                <h3 class="group__title" data-i18n="group.film.title">Кино</h3>
+                <span class="group__count" data-i18n="group.film.count">13 работ</span>
+              </div>
+            </div>
+          </div>
+          <div class="cards">
+            <article class="card card--video" data-video="assets/works/bulterier-trailer.mp4" data-poster="assets/works/bulterier-poster.jpg" data-caption="Бультерьер — трейлер · 2022" data-reveal>
+              <div class="card__media"><img src="assets/works/bulterier.jpg" alt="Бультерьер" loading="lazy"><span class="card__play"></span></div>
+              <h3 class="card__title" data-i18n="card.bulterier.title">Бультерьер</h3>
+              <div class="card__meta"><span data-i18n="card.bulterier.tag">Художественный фильм</span><span>8 484  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/perevodchik.png" alt="Переводчик" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.translator.title">Переводчик</h3>
+              <div class="card__meta"><span data-i18n="card.translator.tag">Художественный фильм</span><span>5 151  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/pakistan.jpg" alt="ОКНО В ПАКИСТАН" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.pakistan.title">ОКНО В ПАКИСТАН</h3>
+              <div class="card__meta"><span data-i18n="card.pakistan.tag">Документальный фильм</span><span>88  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/abhazia.png" alt="Абхазия" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.abhazia.title">Абхазия: страна души</h3>
+              <div class="card__meta"><span data-i18n="card.abhazia.tag">Документальный фильм</span><span>44  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/maliy.png" alt="Малийский рубеж" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.maliy.title">Малийский рубеж</h3>
+              <div class="card__meta"><span data-i18n="card.maliy.tag">Документальный фильм</span><span>22  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/krasnoarmejsk.png" alt="Спасая из Красноармейска" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.krasnoarmejsk.title">Спасая из Красноармейска</h3>
+              <div class="card__meta"><span data-i18n="card.krasnoarmejsk.tag">Документальный фильм</span><span>44  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/kostroma.png" alt="Кострома" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.kostroma.title">«Кострома». Русская формула танца</h3>
+              <div class="card__meta"><span data-i18n="card.kostroma.tag">Документальный фильм</span><span>66  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media card__media--ph"><span data-i18n="card.izplena.title">ИЗ ПЛЕНА</span></div>
+              <h3 class="card__title" data-i18n="card.izplena.title">ИЗ ПЛЕНА</h3>
+              <div class="card__meta"><span data-i18n="card.izplena.tag">Документальный фильм</span><span>44  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p2_3.png" alt="Николай Цискаридзе" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.tsiskaridze.title">«Николай Цискаридзе. Автопортрет к юбилею»</h3>
+              <div class="card__meta"><span data-i18n="card.tsiskaridze.tag">Документальный фильм</span><span>10  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p2_9.png" alt="Россия. Ближнее будущее" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.russia.title">Документальный сериал «Россия. Ближнее будущее»</h3>
+              <div class="card__meta"><span data-i18n="card.russia.tag">Сериал</span><span>21  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p2_12.png" alt="РОССИЯ 2062" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.russia2062.title">РОССИЯ 2062</h3>
+              <div class="card__meta"><span data-i18n="card.russia2062.tag">Документальный фильм</span><span>33  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p2_8.png" alt="Сериал" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.serial.title">Сериал</h3>
+              <div class="card__meta"><span data-i18n="card.serial.tag">Сериал</span><span>14  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p2_2.jpg" alt="Мариуполь" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.mariupol.title">Мариуполь. Возвращение домой</h3>
+              <div class="card__meta"><span data-i18n="card.mariupol.tag">Документальный фильм</span><span>35  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p3_1.png" alt="Много проектов" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.mnogo.title">Много проектов</h3>
+              <div class="card__meta"><span data-i18n="card.mnogo.tag">Подборка</span><span>26  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p3_2.png" alt="Сериал ЧАРЛИ" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.charli.title">Сериал ЧАРЛИ</h3>
+              <div class="card__meta"><span data-i18n="card.charli.tag">Сериал</span><span>10  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p3_3.png" alt="Фильм Игрок" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.igrok.title">Фильм Игрок</h3>
+              <div class="card__meta"><span data-i18n="card.igrok.tag">Художественный фильм</span><span>19  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p3_4.png" alt="Татьяна Доронина" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.doronina.title">Татьяна Доронина. Одиночество королевы</h3>
+              <div class="card__meta"><span data-i18n="card.doronina.tag">Документальный фильм</span><span>28  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p3_5.jpg" alt="Наследники куклы тутти" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.tutti.title">Наследники куклы тутти</h3>
+              <div class="card__meta"><span data-i18n="card.tutti.tag">Документальный фильм</span><span>91  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p3_9.png" alt="Звезда с гонором" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.gonorom.title">Документальный фильм «Звезда с гонором»</h3>
+              <div class="card__meta"><span data-i18n="card.gonorom.tag">Документальный фильм</span><span>25  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p4_1.png" alt="После новостей" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.posle.title">После новостей. Новое искусство войны</h3>
+              <div class="card__meta"><span data-i18n="card.posle.tag">Документальный фильм</span><span>4  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p4_2.png" alt="меЖДУНами" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.mezhdunami.title">Режиссёр монтажа «меЖДУНами»</h3>
+              <div class="card__meta"><span data-i18n="card.mezhdunami.tag">Художественный фильм</span><span>27  <span data-i18n="views">views</span></span></div>
+            </article>
+          </div>
+        </div>
+
+
+        <!-- 03 · ГРАФИЧЕСКИЙ МОТИОН ДИЗАЙН -->
+        <div class="group group--motion" data-group="motion" data-reveal>
+          <div class="group__hero">
+            <img class="group__hero-img" src="assets/groups/motion.jpg" alt="Графический моушн-дизайн" loading="lazy" onerror="this.style.display='none'">
+            <div class="group__hero-scrim"></div>
+            <div class="group__head">
+              <span class="group__num">03</span>
+              <div class="group__titles">
+                <h3 class="group__title" data-i18n="group.motion.title">Графический моушн-дизайн</h3>
+                <span class="group__count" data-i18n="group.motion.count">скоро</span>
+              </div>
+            </div>
+          </div>
+          <div class="cards"></div>
+        </div>
+
+        <!-- 04 · ШОУ-БИЗНЕС -->
+        <div class="group group--show" data-group="show" data-reveal>
+          <div class="group__hero">
+            <img class="group__hero-img" src="assets/groups/show.jpg" alt="Шоубизнес" loading="lazy" onerror="this.style.display='none'">
+            <div class="group__hero-scrim"></div>
+            <div class="group__head">
+              <span class="group__num">04</span>
+              <div class="group__titles">
+                <h3 class="group__title" data-i18n="group.show.title">Шоубизнес</h3>
+                <span class="group__count" data-i18n="group.show.count">скоро</span>
+              </div>
+            </div>
+          </div>
+          <div class="cards"></div>
+        </div>
+
+        <!-- 05 · ИИ -->
+        <div class="group group--ai" data-group="ai" data-reveal>
+          <div class="group__hero">
+            <img class="group__hero-img" src="assets/groups/ai.jpg" alt="ИИ" loading="lazy" onerror="this.style.display='none'">
+            <div class="group__hero-scrim"></div>
+            <div class="group__head">
+              <span class="group__num">05</span>
+              <div class="group__titles">
+                <h3 class="group__title" data-i18n="group.ai.title">ИИ</h3>
+                <span class="group__count" data-i18n="group.ai.count">1 работа</span>
+              </div>
+            </div>
+          </div>
+          <div class="cards">
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/piero.png" alt="Пьеро AI" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.piero.title">«Пьеро» AI</h3>
+              <div class="card__meta"><span data-i18n="card.piero.tag">ИИ-проект</span><span>1 111  <span data-i18n="views">views</span></span></div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 06 · РАЗРАБОТКА ОТ САЙТА ДО АПП -->
+        <div class="group group--dev" data-group="dev" data-reveal>
+          <div class="group__hero">
+            <img class="group__hero-img" src="assets/groups/dev.jpg" alt="Разработка от сайта до апп" loading="lazy" onerror="this.style.display='none'">
+            <div class="group__hero-scrim"></div>
+            <div class="group__head">
+              <span class="group__num">06</span>
+              <div class="group__titles">
+                <h3 class="group__title" data-i18n="group.dev.title">Разработка от сайта до апп</h3>
+                <span class="group__count" data-i18n="group.dev.count">скоро</span>
+              </div>
+            </div>
+          </div>
+          <div class="cards"></div>
+        </div>
+
+        <!-- 07 · РЕКЛАМА -->
+        <div class="group group--ads" data-group="ads" data-reveal>
+          <div class="group__hero">
+            <img class="group__hero-img" src="assets/groups/ads.jpg" alt="Реклама" loading="lazy" onerror="this.style.display='none'">
+            <div class="group__hero-scrim"></div>
+            <div class="group__head">
+              <span class="group__num">07</span>
+              <div class="group__titles">
+                <h3 class="group__title" data-i18n="group.ads.title">Реклама</h3>
+                <span class="group__count" data-i18n="group.ads.count">3 работы</span>
+              </div>
+            </div>
+          </div>
+          <div class="cards">
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p2_10.png" alt="NEVA TOWERS" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.neva.title">NEVA TOWERS</h3>
+              <div class="card__meta"><span data-i18n="card.neva.tag">Реклама</span><span>31  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p2_11.png" alt="Oriflame Cosmetics" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.oriflame.title">Oriflame Cosmetics</h3>
+              <div class="card__meta"><span data-i18n="card.oriflame.tag">Реклама</span><span>62  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p2_1.png" alt="Evelina Khromtchenko" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.evelina.title">Evelina Khromtchenko</h3>
+              <div class="card__meta"><span data-i18n="card.evelina.tag">Реклама</span><span>78  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p3_7.png" alt="MoscowBrookes" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.moscowbrookes.title">MoscowBrookes</h3>
+              <div class="card__meta"><span data-i18n="card.moscowbrookes.tag">Реклама</span><span>14  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p3_8.jpg" alt="DaDobro" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.dadobro.title">DaDobro</h3>
+              <div class="card__meta"><span data-i18n="card.dadobro.tag">Реклама</span><span>9  <span data-i18n="views">views</span></span></div>
+            </article>
+            <article class="card" data-reveal>
+              <div class="card__media"><img src="assets/works/p4_3.png" alt="Социальная реклама велодорожек" loading="lazy"></div>
+              <h3 class="card__title" data-i18n="card.velo.title">Социальная реклама велодорожек</h3>
+              <div class="card__meta"><span data-i18n="card.velo.tag">Социальная реклама</span><span>9  <span data-i18n="views">views</span></span></div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- ============ ОПЫТ И НАВЫКИ ============ -->
+    <section class="section exp" id="exp">
+      <div class="section-head" data-reveal>
+        <span class="section-index">03</span>
+        <h2 class="section-title" data-i18n="exp.title">Опыт и навыки</h2>
+      </div>
+      <h3 class="about__subtitle" data-i18n="about.exp" data-reveal>Мой опыт</h3>
+      <div class="exp__list">
+        <div class="exp-row" data-reveal>
+          <span class="exp-row__year">2020—2026</span>
+          <div class="exp-row__main">
+            <h3 data-i18n="about.exp1.title">Кинокомпания «Русский Голливуд»</h3>
+            <p data-i18n="about.exp1.text">Режиссёр монтажа — фильм «Бультерьер» (2022), «Игрок» (2021), экспедиция ProBaggy (2020).</p>
+          </div>
+          <span class="exp-row__meta" data-i18n="about.exp1.meta">Москва</span>
+        </div>
+        <div class="exp-row" data-reveal>
+          <span class="exp-row__year">2019—2020</span>
+          <div class="exp-row__main">
+            <h3 data-i18n="about.exp2.title">ЗИМА Продакшн (ТВЦ)</h3>
+            <p data-i18n="about.exp2.text">Режиссёр монтажа — документальный фильм «Звезда с гонором» (2019).</p>
+          </div>
+          <span class="exp-row__meta" data-i18n="about.exp2.meta">Москва</span>
+        </div>
+        <div class="exp-row" data-reveal>
+          <span class="exp-row__year">2016—2019</span>
+          <div class="exp-row__main">
+            <h3 data-i18n="about.exp3.title">Международный центр кинематографии</h3>
+            <p data-i18n="about.exp3.text">«Беспечный Ждун» (реж. Василий Быстров), «Проект СНАНИЕ».</p>
+          </div>
+          <span class="exp-row__meta" data-i18n="about.exp3.meta">Москва</span>
+        </div>
+        <div class="exp-row" data-reveal>
+          <span class="exp-row__year">2010—2018</span>
+          <div class="exp-row__main">
+            <h3 data-i18n="about.exp4.title">ООО «Красный Квадрат»</h3>
+            <p data-i18n="about.exp4.text">Телепроекты: «Красная Звезда», «Фабрика Звёзд», «Модный Приговор», «Голос», «Лучше Всех», «Точь в Точь», «Идеальный Ремонт».</p>
+          </div>
+          <span class="exp-row__meta" data-i18n="about.exp4.meta">Москва</span>
+        </div>
+        <div class="exp-row" data-reveal>
+          <span class="exp-row__year">2012—2014</span>
+          <div class="exp-row__main">
+            <h3 data-i18n="about.exp5.title">Digital October · ANAMAX Production</h3>
+            <p data-i18n="about.exp5.text">TechCrunch Moscow, Progress Bar, Сочи 2014 · монтаж, моушн-дизайн, аэросъёмка (Comedy Club, «Точь в Точь»).</p>
+          </div>
+          <span class="exp-row__meta" data-i18n="about.exp5.meta">Москва</span>
+        </div>
+        <div class="exp-row" data-reveal>
+          <span class="exp-row__year">2006—2013</span>
+          <div class="exp-row__main">
+            <h3 data-i18n="about.exp6.title">RedSquare · MEDIA TRS · фриланс</h3>
+            <p data-i18n="about.exp6.text">Ассистент режиссёра монтажа, монтаж и моушн-дизайн: «Весёлые Ребята», «Чарли», «Нюхач», реклама ЛУКОЙЛ, Oriflame, РЖД, Capital Group, NEVA TOWERS.</p>
+          </div>
+          <span class="exp-row__meta" data-i18n="about.exp6.meta">Москва</span>
+        </div>
+        <div class="exp-row" data-reveal>
+          <span class="exp-row__year">2002—2009</span>
+          <div class="exp-row__main">
+            <h3 data-i18n="about.exp7.title">Apple Inc. — Retail</h3>
+            <p data-i18n="about.exp7.text">Help Desk Specialist, Top Manager, Technical Coordinator (Mac OS, iLife, Final Cut).</p>
+          </div>
+          <span class="exp-row__meta" data-i18n="about.exp7.meta">Москва</span>
+        </div>
+      </div>
+      <div class="about__grid">
+        <div class="about__block" data-reveal>
+          <h3 class="about__subtitle" data-i18n="about.edu">Образование</h3>
+          <p class="about__fact"><span class="about__fact-title" data-i18n="about.edu1.title">МПСИ</span><span data-i18n="about.edu1.text">Высшее образование · 2001—2007</span></p>
+        </div>
+        <div class="about__block" data-reveal>
+          <h3 class="about__subtitle" data-i18n="about.courses">Курсы и награды</h3>
+          <p class="about__fact"><span class="about__fact-title">Apple Inc.</span><span data-i18n="about.aw1">Mac OS, Technical Coordinator, Final Cut Studio (Gold) · 2006</span></p>
+          <p class="about__fact"><span class="about__fact-title" data-i18n="about.aw2.title">Учебный центр «Специалист» при МГТУ Баумана</span><span data-i18n="about.aw2">Photoshop, Illustrator, Flash, After Effects · 2011</span></p>
+        </div>
+        <div class="about__block" data-reveal>
+          <h3 class="about__subtitle" data-i18n="about.skills">Навыки</h3>
+          <p class="about__tags" data-i18n="about.skillsText">Adobe Premiere Pro · After Effects · Photoshop · Illustrator · Avid Media Composer · Final Cut Pro · Cinema 4D · Motion</p>
+        </div>
+        <div class="about__block" data-reveal>
+          <h3 class="about__subtitle" data-i18n="about.langs">Языки</h3>
+          <p class="about__fact"><span class="about__fact-title" data-i18n="about.lang1">Русский</span><span data-i18n="about.lang1t">родной</span></p>
+          <p class="about__fact"><span class="about__fact-title">English</span><span data-i18n="about.lang2t">разговорный</span></p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+
+    <!-- ============ FREE ============ -->
+    <section class="section placeholder" id="free">
+      <div class="section-head" data-reveal>
+        <span class="section-index">04</span>
+        <h2 class="section-title" data-i18n="free.title">Free</h2>
+      </div>
+      <p class="section-sub" data-i18n="free.sub" data-reveal>Полезное — от книг 📚 до программ</p>
+      <div class="placeholder__box" data-reveal><p data-i18n="placeholder.text">Раздел в разработке. Здесь появятся подборки книг, программ и полезных материалов.</p></div>
+    </section>
+
+    <!-- ============ АКАДЕМИЯ ============ -->
+    <section class="section placeholder" id="academy">
+      <div class="section-head" data-reveal>
+        <span class="section-index">05</span>
+        <h2 class="section-title" data-i18n="academy.title">Академия</h2>
+      </div>
+      <p class="section-sub" data-i18n="academy.sub" data-reveal>Помощник для родителей, которые хотят дополнительно помогать ребёнку с образованием</p>
+      <div class="placeholder__box" data-reveal><p data-i18n="placeholder.text">Раздел в разработке.</p></div>
+    </section>
+
+    <!-- ============ ГАЛЕРЕЯ ============ -->
+    <section class="section placeholder" id="gallery">
+      <div class="section-head" data-reveal>
+        <span class="section-index">06</span>
+        <h2 class="section-title" data-i18n="gallery.title">Галерея</h2>
+      </div>
+      <p class="section-sub" data-i18n="gallery.sub" data-reveal>Мои топовые картины</p>
+      <div class="placeholder__box" data-reveal><p data-i18n="placeholder.text">Раздел в разработке. Здесь появятся картины.</p></div>
+    </section>
+
+    <!-- ============ БЛОГ ============ -->
+    <section class="section placeholder" id="blog">
+      <div class="section-head" data-reveal>
+        <span class="section-index">07</span>
+        <h2 class="section-title" data-i18n="blog.title">Блог</h2>
+      </div>
+      <p class="section-sub" data-i18n="blog.sub" data-reveal>Статьи · новости · заметки</p>
+      <div class="placeholder__box" data-reveal><p data-i18n="placeholder.text">Раздел в разработке.</p></div>
+    </section>
+
+    <!-- ============ ФОРУМ ============ -->
+    <section class="section placeholder" id="forum">
+      <div class="section-head" data-reveal>
+        <span class="section-index">08</span>
+        <h2 class="section-title" data-i18n="forum.title">Форум приватный</h2>
+      </div>
+      <p class="section-sub" data-i18n="forum.sub" data-reveal>Закрытое сообщество для учеников и партнёров</p>
+      <div class="placeholder__box" data-reveal><p data-i18n="placeholder.text">Раздел в разработке. Доступ по приглашению.</p></div>
+    </section>
+
+    <!-- ============ МАГАЗИН ============ -->
+    <section class="section placeholder has-hero" id="shop">
+      <div class="group__hero">
+        <img class="group__hero-img" src="assets/groups/shop_final.png" alt="Магазин" loading="lazy" onerror="this.style.display='none'">
+        <div class="group__hero-scrim"></div>
+        <div class="section-head on-hero">
+          <span class="section-index">09</span>
+          <h2 class="section-title" data-i18n="shop.title">Магазин</h2>
+        </div>
+      </div>
+      <p class="section-sub" data-i18n="shop.sub" data-reveal>Мерч, шаблоны и материалы</p>
+      <div class="placeholder__box" data-reveal><p data-i18n="placeholder.text">Раздел в разработке.</p></div>
+    </section>
+
+    <!-- ============ РАДИО ============ -->
+    <section class="section placeholder has-hero" id="radio">
+      <div class="group__hero">
+        <img class="group__hero-img" src="assets/groups/radio.jpg" alt="Радио" loading="lazy" onerror="this.style.display='none'">
+        <div class="group__hero-scrim"></div>
+        <div class="section-head on-hero">
+          <span class="section-index">10</span>
+          <h2 class="section-title" data-i18n="radio.title">Радио</h2>
+        </div>
+      </div>
+      <p class="section-sub" data-i18n="radio.sub" data-reveal>Аудио-эфиры, подкасты и разговоры о профессии</p>
+      <div class="placeholder__box" data-reveal><p data-i18n="placeholder.text">Раздел в разработке.</p></div>
+    </section>
+
+    <!-- ============ НАШИ ДРУЗЬЯ ============ -->
+    <section class="section placeholder" id="friends">
+      <div class="section-head" data-reveal>
+        <span class="section-index">11</span>
+        <h2 class="section-title" data-i18n="friends.title">Наши друзья</h2>
+      </div>
+      <p class="section-sub" data-i18n="friends.sub" data-reveal>Партнёры · нам доверяют</p>
+      <div class="placeholder__box" data-reveal><p data-i18n="placeholder.text">Раздел в разработке. Здесь появятся партнёры и отзывы клиентов.</p></div>
+    </section>
+
+    <!-- ============ КОНТАКТЫ ============ -->
+    <section class="cta" id="contact">
+      <h2 class="cta__title" data-reveal>
+        <span data-i18n="cta.title1">Есть идея?</span><br>
+        <em data-i18n="cta.title2">Давайте обсудим.</em>
+      </h2>
+      <a class="cta__btn" href="mailto:Yuhind@gmail.com" data-i18n="cta.btn" data-reveal>Написать мне</a>
+      <div class="cta__contacts">
+        <a href="mailto:Yuhind@gmail.com">Yuhind@gmail.com</a>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section placeholder" id="faq">
+      <div class="section-head" data-reveal>
+        <span class="section-index">12</span>
+        <h2 class="section-title" data-i18n="faq.title">FAQ</h2>
+      </div>
+      <p class="section-sub" data-i18n="faq.sub" data-reveal>Частые вопросы и ответы</p>
+      <div class="placeholder__box" data-reveal><p data-i18n="placeholder.text">Раздел в разработке.</p></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__word">CREATIVE HUB PARAGLAZ</div>
+    <div class="footer__row">
+      <a href="https://www.behance.net/yuhin" target="_blank" rel="noopener" data-i18n="footer.behance">Behance</a>
+      <a href="http://vimeo.com/Yuhind" target="_blank" rel="noopener" data-i18n="footer.vimeo">Vimeo</a>
+      <a href="http://youtube.com/@Yuhind" target="_blank" rel="noopener" data-i18n="footer.youtube">YouTube</a>
+      <a href="https://yumedia.pro/" target="_blank" rel="noopener" data-i18n="footer.site">Yumedia.pro</a>
+    </div>
+    <div class="footer__copy" data-i18n="footer.copy">© 2026 Юхин Дмитрий · creativehub.paraglaz.art</div>
+    <button class="footer__logout" data-action="logout" data-i18n="menu.logout">Log out</button>
+  </footer>
+
+  <!-- ============ ЛАЙТБОКС (трейлер) ============ -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox__inner">
+      <button class="lightbox__close" id="lightboxClose" aria-label="Закрыть">×</button>
+      <video id="lightboxVideo" controls playsinline preload="none" controlsList="nodownload noremoteplayback" disablePictureInPicture></video>
+      <p class="lightbox__cap" id="lightboxCap"></p>
+    </div>
+  </div>
+
+  <!-- ============ СКРОЛЛ-РАЙЛ (прогресс по секциям) ============ -->
+  <div class="rail" id="rail" aria-hidden="true">
+    <div class="rail__track"></div>
+    <div class="rail__fill" id="railFill"></div>
+    <div class="rail__dots" id="railDots"></div>
+  </div>
+
+  <!-- ============ PROJECT MODAL ============ -->
+  <div class="projmodal" id="projModal" aria-hidden="true">
+    <div class="projmodal__backdrop" data-pm-close></div>
+    <div class="projmodal__panel" role="dialog" aria-modal="true" aria-label="Проект">
+      <button class="projmodal__close" type="button" data-pm-close aria-label="Закрыть">×</button>
+      <div class="projmodal__media">
+        <img class="projmodal__cover" alt="">
+        <video class="projmodal__video" controls playsinline preload="none" controlsList="nodownload noremoteplayback" disablePictureInPicture></video>
+      </div>
+      <div class="projmodal__body">
+        <span class="projmodal__tag"></span>
+        <h2 class="projmodal__title"></h2>
+        <div class="projmodal__meta"></div>
+        <p class="projmodal__desc"></p>
+        <div class="projmodal__shots"></div>
+        <a class="projmodal__link" target="_blank" rel="noopener" data-i18n="proj.link">Смотреть на Behance</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/i18n.js?v=20261111j"></script>
+  <script src="js/projects.js?v=20261111j"></script>
+  <script src="js/main.js?v=20261111j"></script>
+</body>
+</html>
