@@ -958,6 +958,20 @@ main { position: relative; z-index: 1; }
 }
 .projmodal__close:hover { border-color: var(--accent); color: var(--accent); transform: rotate(90deg); }
 .projmodal__media { position: relative; min-height: 320px; background: #0a0908; }
+.projmodal__fallback {
+  position: absolute; inset: 0; z-index: 1;
+  display: none; flex-direction: column; align-items: center; justify-content: center; gap: .7rem;
+  padding: 2rem; text-align: center;
+  background:
+    radial-gradient(80% 120% at 20% 10%, rgba(205, 129, 16, .18), transparent 60%),
+    linear-gradient(155deg, #171512 0%, #0b0a09 100%);
+}
+.projmodal__fallback.is-on { display: flex; }
+.projmodal__fb-kicker {
+  font: 600 .68rem ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--accent);
+}
+.projmodal__fb-title { font: 600 clamp(1.3rem, 2.6vw, 2rem) var(--font-sans); color: rgba(242, 239, 232, .92); }
 .projmodal__cover, .projmodal__video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .projmodal__media .projmodal__video { position: absolute; inset: 0; }
 .projmodal__body { padding: clamp(1.4rem, 3vw, 2.2rem); display: flex; flex-direction: column; gap: .9rem; }
@@ -1053,6 +1067,27 @@ img, video, canvas, svg.doodles {
   position: absolute; inset: 0;
   background:
     linear-gradient(to top, rgba(14, 13, 11, .96) 0%, rgba(14, 13, 11, .55) 42%, rgba(14, 13, 11, .22) 78%, rgba(14, 13, 11, .45) 100%);
+}
+/* Заглушка для групп, у которых ещё нет обложки: тон, а не пустой прямоугольник */
+.group__hero-fallback {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(90% 120% at 12% 8%, rgba(205, 129, 16, .22), transparent 62%),
+    radial-gradient(80% 110% at 92% 95%, rgba(74, 200, 200, .12), transparent 60%),
+    linear-gradient(155deg, #1a1813 0%, #0c0b09 100%);
+}
+.group__hero-fallback::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(90deg, rgba(242, 239, 232, .06) 0 1px, transparent 1px 11px);
+  -webkit-mask-image: linear-gradient(to top, transparent 15%, #000 80%);
+  mask-image: linear-gradient(to top, transparent 15%, #000 80%);
+}
+.group__fallback-tag {
+  position: absolute; top: clamp(1.2rem, 3vw, 2.2rem); left: clamp(1.25rem, 4vw, 3rem);
+  font: 600 .68rem ui-monospace, 'SF Mono', Menlo, monospace;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: rgba(242, 239, 232, .5);
 }
 .group__head {
   position: relative; z-index: 2;

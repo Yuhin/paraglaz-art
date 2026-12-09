@@ -168,19 +168,30 @@ function openProject(key) {
   const cover = modal.querySelector('.projmodal__cover');
   const video = modal.querySelector('.projmodal__video');
   const shots = modal.querySelector('.projmodal__shots');
+  const fallback = modal.querySelector('.projmodal__fallback');
+  const fallbackTitle = modal.querySelector('.projmodal__fb-title');
   const title = modal.querySelector('.projmodal__title');
   const tag = modal.querySelector('.projmodal__tag');
   const meta = modal.querySelector('.projmodal__meta');
   const desc = modal.querySelector('.projmodal__desc');
   const link = modal.querySelector('.projmodal__link');
 
-  cover.src = p.cover;
-  cover.alt = title.textContent || key;
+  const lang = window.I18N[currentLang] || window.I18N.en;
+  const titleText = lang[`card.${key}.title`] || key;
+  title.textContent = titleText;
+  cover.alt = titleText;
   cover.style.display = '';
-  cover.onerror = () => { cover.style.display = 'none'; };
-  title.textContent = document.querySelector(`[data-i18n="card.${key}.title"]`)?.textContent || key;
+  if (fallback && fallbackTitle) {
+    fallbackTitle.textContent = titleText;
+    fallback.classList.remove('is-on');
+  }
+  cover.onerror = () => {
+    cover.style.display = 'none';
+    if (fallback) fallback.classList.add('is-on');
+  };
+  cover.src = p.cover;
   tag.textContent = projectKind(p.kind);
-  meta.textContent = 'Юхин Дмитрий · ' + (document.querySelector(`[data-i18n="card.${key}.tag"]`)?.textContent || '');
+  meta.textContent = 'Юхин Дмитрий · ' + (lang[`card.${key}.tag`] || '');
   desc.textContent = p.desc || '';
 
   if (p.video) {

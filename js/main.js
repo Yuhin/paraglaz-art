@@ -428,7 +428,7 @@ let rafStalled = false;
 setTimeout(() => {
   if (window.gsap && gsap.ticker.time < 1) {
     rafStalled = true;
-    gsap.ticker.useRAF(false);
+    if (gsap.ticker.useRAF) gsap.ticker.useRAF(false);
     if (window.lenis) lenis.stop();   // отключаем сглаживание, чтобы работал нативный скролл
   }
 }, 1200);
